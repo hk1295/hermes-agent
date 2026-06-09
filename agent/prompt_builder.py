@@ -1108,8 +1108,8 @@ def build_skills_system_prompt(
     # ── NEW: hierarchical routing gate ────────────────────────────────
     _routing_mode = None
     try:
-        from hermes_cli.config import get_config
-        _cfg = get_config()
+        from hermes_cli.config import load_config
+        _cfg = load_config()
         _routing_mode = (_cfg.get("skills") or {}).get("routing_mode")
     except Exception:
         pass  # config unavailable → fall through to full index
